@@ -1,0 +1,41 @@
+services:
+  attendance-app:
+    build: .
+    image: attendance-app:v1
+    container_name: attendance-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - attendance_data:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/attendance.db
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - attendance-app
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  attendance_data:
+  grafana_data:
