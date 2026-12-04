@@ -1,0 +1,63 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h3>Student Attendance Percentage Report</h3>
+    <a href="{{ url_for('main.export_csv') }}" class="btn">Download CSV Report</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Semester</th>
+        <th>Present</th>
+        <th>Total</th>
+        <th>Percentage</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ s.semester }}</td>
+        <td>{{ s.present_classes }}</td>
+        <td>{{ s.total_classes }}</td>
+        <td><strong>{{ s.percentage }}%</strong></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No student data available.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Daily Attendance History</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Total Marked</th>
+        <th>Present</th>
+        <th>Absent</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in history %}
+      <tr>
+        <td>{{ h.attendance_date }}</td>
+        <td>{{ h.total_marked }}</td>
+        <td style="color: #16a34a;">{{ h.present_count }}</td>
+        <td style="color: #dc2626;">{{ h.absent_count }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No attendance records saved yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

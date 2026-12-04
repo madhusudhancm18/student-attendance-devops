@@ -1,0 +1,64 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom: 1rem;">Dashboard Overview ({{ today }})</h2>
+
+<div class="stats-grid">
+  <div class="stat-box">
+    <h3>Total Students</h3>
+    <p>{{ total_students }}</p>
+  </div>
+  <div class="stat-box">
+    <h3>Present Today</h3>
+    <p style="color: #16a34a;">{{ present_today }}</p>
+  </div>
+  <div class="stat-box">
+    <h3>Absent Today</h3>
+    <p style="color: #dc2626;">{{ absent_today }}</p>
+  </div>
+  <div class="stat-box">
+    <h3>Below 75% Attendance</h3>
+    <p style="color: #ea580c;">{{ low_attendance_count }}</p>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h3>Student Attendance Summary</h3>
+    <a href="{{ url_for('main.mark_attendance') }}" class="btn">Mark Today's Attendance</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Classes Attended</th>
+        <th>Percentage</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.department }} (Sem {{ s.semester }})</td>
+        <td>{{ s.present_classes }} / {{ s.total_classes }}</td>
+        <td><strong>{{ s.percentage }}%</strong></td>
+        <td>
+          {% if s.total_classes == 0 %}
+            <span class="badge">No Classes</span>
+          {% elif s.percentage >= 75 %}
+            <span class="badge badge-good">Eligible</span>
+          {% else %}
+            <span class="badge badge-low">Shortage</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No students registered yet. Add students in the Students tab.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

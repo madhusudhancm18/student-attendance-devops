@@ -1,0 +1,14 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="card login-wrapper">
+  <h2 style="margin-bottom: 0.5rem;">Teacher Login</h2>
+  <p style="color: #64748b; margin-bottom: 1.25rem; font-size: 0.9rem;">
+    Demo Credentials: <strong>teacher</strong> / <strong>password123</strong>
+  </p>
+  <form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Sign In</button>
+  </form>
+</div>
+{% endblock %}

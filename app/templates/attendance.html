@@ -1,0 +1,55 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <h3>Daily Attendance Register</h3>
+    <form method="GET" style="display: flex; gap: 0.5rem; align-items: center;">
+      <label for="date">Date:</label>
+      <input type="date" id="date" name="date" value="{{ selected_date }}">
+      <button type="submit">Load Date</button>
+    </form>
+  </div>
+
+  <form method="POST">
+    <input type="hidden" name="date" value="{{ selected_date }}">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Student Name</th>
+          <th>Department</th>
+          <th>Current Status</th>
+          <th>Mark Attendance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ r.roll_no }}</td>
+          <td>{{ r.name }}</td>
+          <td>{{ r.department }}</td>
+          <td><strong>{{ r.status }}</strong></td>
+          <td>
+            <label style="margin-right: 1rem;">
+              <input type="radio" name="status_{{ r.id }}" value="Present"
+                {% if r.status != 'Absent' %}checked{% endif %}> Present
+            </label>
+            <label>
+              <input type="radio" name="status_{{ r.id }}" value="Absent"
+                {% if r.status == 'Absent' %}checked{% endif %}> Absent
+            </label>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No students available. Please add students first.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if records %}
+    <div style="margin-top: 1rem;">
+      <button type="submit">Save Attendance for {{ selected_date }}</button>
+    </div>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}
