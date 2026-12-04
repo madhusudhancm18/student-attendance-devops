@@ -2,10 +2,10 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "attendance-app"
-        IMAGE_TAG  = "v1"
-        SONAR_HOST = "http://host.docker.internal:9000"
-        SONAR_KEY  = "student-attendance-devops"
+        IMAGE_NAME  = "attendance-app"
+        IMAGE_TAG   = "v1"
+        SONAR_HOST  = "http://host.docker.internal:9000"
+        SONAR_KEY   = "student-attendance-devops"
         SONAR_TOKEN = "sqp_42ae421ba8bf8a88be497aa2c023e623d96c0d59"
     }
 
@@ -30,15 +30,15 @@ pipeline {
         stage('3. SonarQube Quality Analysis') {
             steps {
                 sh '''
-                    docker run --rm \
-                      -e SONAR_HOST_URL="${SONAR_HOST}" \
-                      -e SONAR_TOKEN="${SONAR_TOKEN}" \
-                      -v "${WORKSPACE}:/usr/src" \
-                      sonarsource/sonar-scanner-cli \
-                      -Dsonar.projectKey=${SONAR_KEY} \
-                      -Dsonar.sources=app \
-                      -Dsonar.tests=tests \
-                      -Dsonar.python.coverage.reportPaths=coverage.xml
+                    . venv/bin/activate
+                    pip install pysonar
+                    pysonar \
+                      --sonar-host-url=${SONAR_HOST} \
+                      --sonar-token=${SONAR_TOKEN} \
+                      --sonar-project-key=${SONAR_KEY} \
+                      --sonar-sources=app \
+                      --sonar-tests=tests \
+                      --sonar-python-coverage-report-paths=coverage.xml
                 '''
             }
         }
